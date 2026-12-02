@@ -83,5 +83,44 @@ describe('EndpointNameResolver tests', () => {
             // Assert
             expect(result).toEqual('getCustomerType');
         });
+
+        test('kebab-case route name', () => {
+            // Arrange
+            const group = 'Image';
+            const verb = 'get';
+            const endpoint = 'some-route-name/{id}';
+
+            // Act
+            const result = service.generateName(group, endpoint, verb, 1);
+
+            // Assert
+            expect(result).toEqual('someRouteName');
+        });
+
+        test('kebab-case multi-segment route with multiple verbs', () => {
+            // Arrange
+            const group = 'Image';
+            const verb = 'get';
+            const endpoint = 'parent-group/some-route-name/{id}';
+
+            // Act
+            const result = service.generateName(group, endpoint, verb, 2);
+
+            // Assert
+            expect(result).toEqual('getParentGroupSomeRouteName');
+        });
+
+        test('kebab-case single query parameter', () => {
+            // Arrange
+            const group = 'Product';
+            const verb = 'get';
+            const endpoint = '{product-id}';
+
+            // Act
+            const result = service.generateName(group, endpoint, verb, 1);
+
+            // Assert
+            expect(result).toEqual('getProductByProductId');
+        });
     });
 });
