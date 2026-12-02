@@ -30,15 +30,24 @@ export class EndpointNameResolver {
         }
         const parts = enpoint.split(pathOptions.separator).filter((x) => x);
         if (parts.length === 1 && this.queryParameterRegExp.test(parts[0])) {
-            return `${verb}${groupName}By${upperFirst(parts[0].substring(1, parts[0].length - 1))}`;
+            const paramName = parts[0].substring(1, parts[0].length - 1);
+            return `${verb}${groupName}By${this.normalizeSegment(paramName, false)}`;
         }
 
         const name = parts
             .filter((x) => !this.queryParameterRegExp.test(x))
-            .map((x, i) => (i ? upperFirst(x) : lowerFirst(x)))
+            .map((x, i) => this.normalizeSegment(x, i === 0))
             .join('');
 
         return verbCount > 1 ? `${verb}${upperFirst(name)}` : name;
+    }
+
+    private normalizeSegment(segment: string, isFirst: boolean): string {
+        return segment
+            .split('-')
+            .filter((x) => x)
+            .map((part, index) => (isFirst && index === 0 ? lowerFirst(part) : upperFirst(part)))
+            .join('');
     }
 
     private findDuplicates(info: IEndpointInfoItem, infos: IEndpointInfoItem[]): IEndpointInfoItem[] {
