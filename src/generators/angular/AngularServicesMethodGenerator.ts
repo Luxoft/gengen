@@ -117,6 +117,10 @@ export class AngularServicesMethodGenerator {
 
     protected createPipe(returnType: ITypeInfo): string {
         if (returnType.type.kind === PropertyKind.Guid) {
+            if (returnType.isCollection) {
+                return 'map((z: string[]) => z ? z.map(x => new Guid(x)) : [])';
+            }
+
             return 'mapGuid()';
         }
 

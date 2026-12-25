@@ -55,6 +55,11 @@ export class AngularServicesGenerator {
             },
             {
                 kind: StructureKind.ImportDeclaration,
+                moduleSpecifier: 'rxjs/operators',
+                namedImports: [{ name: 'map' }]
+            },
+            {
+                kind: StructureKind.ImportDeclaration,
                 moduleSpecifier: `${path}/Guid`,
                 namedImports: [{ name: 'Guid' }, { name: 'mapGuid' }]
             },
